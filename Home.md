@@ -4,7 +4,7 @@
 
 DC综合指南：
 
-如何设置时序约束：[DC综合之时序约束](https://sourceforge.net/projects/tigervnc/files/latest/download)
+如何设置时序约束：[DC综合之时序约束](https://zhuanlan.zhihu.com/p/129376452)
 
 ## 数字版图
 
