@@ -36,3 +36,41 @@
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/dd61f258-7afb-4f92-ba88-afe2bc5889c6" />
 
 Virtuoso 版图操作的快捷键：[Virtuoso快捷键](https://zhuanlan.zhihu.com/p/663562156)
+
+# 数字DRC
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/bf3014ef-d4db-4757-b182-3db8b32578f7" />
+
+打开DRC工具
+
+选择rules与DRC运行路径，DRC的运行结果会存放到运行路径下，建议新建一个文件夹
+
+rules在工艺库里面，有天线效应.ant和设计规则.drc两种， 需要都跑一遍
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/4d6c1871-5d5a-4aea-938d-cf5a620d38f6" />
+
+设置好之后选择Run DRC
+
+天线效应.ant不能有违例，如果有的话大概率是做版图的时候没选修复天线效应选项。
+
+设计规则.drc可以有部分违例，运行后选择只看报错**Show Not Waived**
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/8f17ca7c-6f93-45c9-bd49-763a91d80d0b" />
+
+其中density、BD报错可以忽略。双击报错发现报错位于PAD内部或其他IP核内部也可以忽略（例如SP018R PAD库的M2_10_V12违例等）
+
+# 数字LVS
+
+## 如果没有使用版图工具自动加PAD
+
+打开setup中的verilog translator，勾选LVS options
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/54c59965-fb30-4c53-8198-47542d207d97" />
+
+这里需要把标准单元库的spice模型，PAD库的spice模型（如果有），其他IP库的spice模型（如果有）都填进去。
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/3f6c4a93-871a-4db3-bff2-f2549073d901" />
+
+string这一页要填写这个，保证在verilog转换过程中把[]换成<>，确保virtuoso能识别
+
+## 如果使用版图工具自动加PAD
