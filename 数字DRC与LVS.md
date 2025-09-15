@@ -74,3 +74,86 @@ rules在工艺库里面，有天线效应.ant和设计规则.drc两种， 需要
 string这一页要填写这个，保证在verilog转换过程中把[]换成<>，确保virtuoso能识别
 
 ## 如果使用版图工具自动加PAD
+
+**此时可能需要根据PAD库的定义，修改用于LVS的网表XXX.lvs.v，以下以SP018R库为例**
+
+由于SP018R没有在Verilog库中定义供电PAD的Post Driver连线，因此尽管这部分连线实际上已经在版图里连接好了，但是在网表里并没有连接，在LVS后会产生大量报错
+
+为了解决这种问题，建议手动修改网表。打开网表XXX.lvs.v，找到例化PAD的位置，没修改过的网表中PAD的例化类似：
+
+```verilog
+   PVSS2R PVSS2R_1 (
+   );
+   PVDD2R PVDD2R_1 (
+   );
+   PVSS1R PVSS1R_1 (
+	.VSS(gndd));
+   PVDD1R PVDD1R_1 (
+	.VDD(vddd));
+   PIR i_clk_pad (
+	.PAD(i_clk),
+	.C(clk));
+   PIR i_rst_n_pad (
+	.PAD(i_rst_n),
+	.C(rst_n));
+```
+
+可以看到所有的PAD，例如PVDD、PIR、POR之类的都没有连接电源，我们需要**全部**手动补上。
+
+修改完成后的网表类似这样，其中Post Driver供电需要手动定义：`wire VDD33，VSSD`，变量名任意
+
+Pre Driver命名要和版图中的命名一致，以下以vddd和gndd为例。如果版图制作结束时在工具中加了vddd与gndd端口的话，在网表顶层应该可以找到inout vddd与inout gndd端口
+
+```verilog
+module top (
+	i_clk, 
+        ....,
+	vddd, 
+	gndd);
+
+	wire VDD33,VSSD;
+        ....
+
+   PVSS2R PVSS2R_1 (
+	.VDD(vddd),
+	.VSS(gndd),
+	.VDD33(VDD33),
+	.VSSD(VSSD)
+);
+   PVDD2R PVDD2R_1 (
+	.VDD(vddd),
+	.VSS(gndd),
+	.VDD33(VDD33),
+	.VSSD(VSSD)
+);
+   PVSS1R PVSS1R_1 (
+	.VDD(vddd),
+	.VSS(gndd),
+	.VDD33(VDD33),
+	.VSSD(VSSD)
+);
+   PVDD1R PVDD1R_1 (
+	.VDD(vddd),
+	.VSS(gndd),
+	.VDD33(VDD33),
+	.VSSD(VSSD)
+);
+   PIR i_clk_pad (
+	.PAD(i_clk),
+	.C(clk),
+	.VDD(vddd),
+	.VSS(gndd),
+	.VDD33(VDD33),
+	.VSSD(VSSD)
+);
+```
+
+**注意**
+`gndd，vddd`是在制作版图中自己定义的电源以及地线名称，需要如果在做版图时不叫这个名字，需要自己调整.
+`wire VDD33，VSSD；`需要自己在顶层最前面手动定义
+
+`VDD、VSS、VDD33、VSSD`是供电PAD上的电源接口名，如果用的不是SP018R库，需要自行打开PAD的版图查看这些端口叫什么名字
+
+**运行LVS，剩余步骤与不带PAD的LVS相同**
+
+
