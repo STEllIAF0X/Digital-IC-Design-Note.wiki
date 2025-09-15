@@ -2,7 +2,7 @@
 
 ## 数字综合
 
-DC综合指南：
+DC综合指南：[DC综合](https://github.com/STEllIAF0X/Digital-IC-Design-Note/wiki/DC%E7%BB%BC%E5%90%88)
 
 如何设置时序约束：[DC综合之时序约束](https://zhuanlan.zhihu.com/p/129376452)
 
