@@ -26,6 +26,7 @@
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/f6f5ee04-f039-46a2-98f9-9bcc3fe36d93" />
 
 **Virtuoso 版图导入的一种BUG**
+
 如果导入后没有提示error，但library manager中没有出现导入的版图，需要改变 storage 中的WriteMode 为rename，这可能会导致你导入的版图变成XXX_1，需要手动改名去掉_1
 
 在virtuoso中打开导入成功的版图
