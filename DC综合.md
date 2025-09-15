@@ -217,3 +217,8 @@ DC的运行日志存储在log文件夹下，运行报告存储在report文件夹
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/cf18c690-0df5-4d31-b850-ccc6ce726426" />
 
 由于示例设计非常简单，并且频率很慢因此slack非常大，在实际设计中slack可能会很小，但只要不是负数就是正常的
+
+在DC中，可以选中某一个模块，并电极create schematic来显示它的原理图
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/cb12cd7b-6502-4b09-b2b6-8ee2c386a0c6" />
+
