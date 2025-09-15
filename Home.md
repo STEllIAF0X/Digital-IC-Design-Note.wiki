@@ -1,12 +1,24 @@
 # 数字IC设计笔记
 
+## 数字电路加PAD
+
 ## 数字综合
 
 DC综合指南：[DC综合](https://github.com/STEllIAF0X/Digital-IC-Design-Note/wiki/DC%E7%BB%BC%E5%90%88)
 
 如何设置时序约束：[DC综合之时序约束](https://zhuanlan.zhihu.com/p/129376452)
 
+## VCS后仿真
+
 ## 数字布局布线
+
+Innovus布局布线：
+
+SOC encounter布局布线（不带PAD版）：
+
+SOC encounter布局布线（带PAD版）：
+
+数字布局布线中IP核的处理：
 
 ## 数字版图验证
 
