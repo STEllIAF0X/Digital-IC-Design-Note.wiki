@@ -142,7 +142,7 @@ set myFiles [list topWithPad.v top.v pad.v]
 
 此处用于设置数字电路的顶层文件以及时钟周期等，例如`clk_p rstn_p`是数字顶层时钟与复位的端口名
 
-`myPeriod_ns` 是时钟周期，单位ns，`mindelay maxdelay `是输入输出延迟，一般`maxdelay `取二分之一时钟周期
+`myPeriod_ns`是时钟周期`mindelay与maxdelay`是输入输出延迟，单位均为ns。`maxdelay `一般取二分之一时钟周期
 
 ```shell
 #Set Top module & Clk
