@@ -94,8 +94,8 @@ set_host_options -max_cores 4
 # Apply Constraints and generate clocks
 create_clock [get_ports ${clk1}]  -period ${myPeriod_ns} -name clk1
 
-set_input_delay     -clock clk1 -max $maxdelay  [all_inputs]
-set_output_delay    -clock clk1 -max $maxdelay  [all_outputs]
+set_input_delay     -clock clk1 -min $mindelay -max $maxdelay  [all_inputs]
+set_output_delay    -clock clk1 -min $mindelay -max $maxdelay  [all_outputs]
 
 remove_input_delay -clock  clk1 [get_ports ${clk1}]
 
@@ -155,7 +155,20 @@ set maxdelay 500000
 set runname synth
 ```
 
-此处用于配置工艺库文件
+此处用于配置工艺库文件，如果一行内容太长在行末加`空格 \`分行
+
+**注意：** link_library不能丢掉`*`
+
+**注意：** DC只会在上面设定的search_path下寻找文件，如果你的DC无法找到你设置的库文件，建议检查search_path是否设置正确，或者把库文件路径都改用绝对路径。
+
+
+其中`dw_foundation.sldb`是有DC提供的designware库，必须要加在synthetic_library中
+
+`scc018ug_hd_rvt_ss_v1p62_125c_basic.db`是标准单元库，必须要加在target_library中。`SP018R_V1p1_typ.db`是PAD库，如果有用到的话需要加入target_library。同理，如果还用到了其他IP库也都需要将路径加进来。
+
+link_library中需要加上*以及上述加入的所有库文件（.sdb不加）
+
+symbol_library是符号库，它只用来显示电路元件对应的符号，因此这种库可以选择不加。符号库的文件类型通常为.sdb
 
 ```shell
 # set library
@@ -174,4 +187,33 @@ dw_foundation.sldb]
 set_app_var symbol_library      [list scc018ug_hd_rvt.sdb ]
 ```
 
+以下代码会根据先前的变量设定为芯片的时钟周期，输入输出延迟，负载电容大小添加约束
 
+```shell
+# Apply Constraints and generate clocks
+create_clock [get_ports ${clk1}]  -period ${myPeriod_ns} -name clk1
+
+set_input_delay     -clock clk1 -min $mindelay -max $maxdelay  [all_inputs]
+set_output_delay    -clock clk1 -min $mindelay -max $maxdelay  [all_outputs]
+
+remove_input_delay -clock  clk1 [get_ports ${clk1}]
+
+# Set external pin cap
+set_load -wire_load 0.5 [all_outputs]
+```
+
+## 综合与综合后检查
+
+在DC输入`source tcl/run.tcl `运行脚本，`run.tcl`是你编写好的脚本名
+
+综合完成后需要在DC命令行输入`link`验证综合是否正确，正确时DC会输出1
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/7fec6c49-b19e-4198-9a70-931c4ea117bf" />
+
+DC的运行日志存储在log文件夹下，运行报告存储在report文件夹下，运行结果存储在result文件夹下
+
+需要着重检查report/xxx_timing.rpt，确保时序报告显示MET并且slack≥0
+
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/cf18c690-0df5-4d31-b850-ccc6ce726426" />
+
+由于示例设计非常简单，并且频率很慢因此slack非常大，在实际设计中slack可能会很小，但只要不是负数就是正常的
