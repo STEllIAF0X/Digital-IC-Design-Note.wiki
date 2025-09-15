@@ -2,7 +2,7 @@
 
 将[.cdsinit](https://github.com/STEllIAF0X/Digital-IC-Design-Note/blob/e4a88331498fd3ecae6ff9303b17c9723cffda77/.cdsinit)放到Virtuoso启动文件夹下，然后启动Virtuoso
 
-**不要修改 .cdsinit 的文件名**
+**不要把 .cdsinit 重命名成其他文件**，由于.开头文件代表linux系统的隐藏文件，因此无法在文件夹中直接看到。可以在终端中使用`ls -a`指令显示
 
 如果Virtuoso启动后显示如下内容说明Calibre启动成功
 
@@ -73,6 +73,38 @@ rules在工艺库里面，有天线效应.ant和设计规则.drc两种， 需要
 
 string这一页要填写这个，保证在verilog转换过程中把[]换成<>，确保virtuoso能识别
 
+之后关掉verilog translator，填写LVS规则与运行目录，rules在工艺库中的Calibre/lvs文件夹中
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/8a426fba-ed50-4783-af68-08ebfd11a09b" />
+
+Input中的netlist这栏选择format：verilog，不要勾选export from schematic，在Verilog Files中填写lvs网表文件（如果使用版图工具自动加PAD，可能需要按照下文手动修改网表）
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/cf9dfa6d-fe93-4e51-ad82-6acc42a72776" />
+
+Input中的Hcell一项建议选择自动匹配
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/97c1c2b1-d0bf-433e-a3de-82cd965ac0a0" />
+
+在左边切换到LVS options，勾上include rule...，然后添加如下两条规则，确保LVS工具对大小写敏感。
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/a44622f6-496a-4d48-8c42-7ddc682f56e6" />
+
+如果不希望某个模块参与LVS，可以加上这条rule将其屏蔽：`LVS BOX XXX（模块名）`
+
+运行LVS，如果LVS验证通过会显示绿色笑脸
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/c0ffcf26-6ef9-4936-9000-c82b96addf4e" />
+
+Export Result一栏中可能出现一些warning，如果warning只存在于SP018R等PAD中的话可以不用管
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/fb4d21dd-3d8d-4702-b852-1d72e6ef3716" />
+
+## 保存数字电路的spice网表
+
+如果LVS运行成功且结果正确的话，在你运行LVS的目录下（在LVS中rules那一页可以自行设置）应该会出现一个类似这样的.sp文件，它很重要，需要把它复制到一个能够找到的地方。
+
+<img width="1000" alt="image" src="https://github.com/user-attachments/assets/206f312d-2c28-4c3a-b80d-ab2add996bbb" />
+
 ## 如果使用版图工具自动加PAD
 
 **此时可能需要根据PAD库的定义，修改用于LVS的网表XXX.lvs.v，以下以SP018R库为例**
@@ -82,6 +114,7 @@ string这一页要填写这个，保证在verilog转换过程中把[]换成<>，
 为了解决这种问题，建议手动修改网表。打开网表XXX.lvs.v，找到例化PAD的位置，没修改过的网表中PAD的例化类似：
 
 ```verilog
+
    PVSS2R PVSS2R_1 (
    );
    PVDD2R PVDD2R_1 (
