@@ -2,6 +2,8 @@
 
 ## 数字电路加PAD
 
+[数字电路加PAD](https://github.com/STEllIAF0X/Digital-IC-Design-Note/wiki/%E6%95%B0%E5%AD%97%E7%94%B5%E8%B7%AF%E5%8A%A0PAD)
+
 ## 数字综合
 
 DC综合指南：[DC综合](https://github.com/STEllIAF0X/Digital-IC-Design-Note/wiki/DC%E7%BB%BC%E5%90%88)
