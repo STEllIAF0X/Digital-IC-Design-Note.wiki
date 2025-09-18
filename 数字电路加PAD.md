@@ -64,7 +64,9 @@ FILL PAD有很多不同的宽度，图中展示了10um，20um与50um三种宽度
 
 # 手动加PAD
 
-在写Verilog代码时不需要特殊处理（例如使用SimpleCase中的top.v作为顶层，忽略掉pad.v与topWithPad.v），在完成数字版图后将版图导入到Virtuoso中，手动添加并连接PAD
+在写Verilog代码和制作数字版图时不需要特殊处理（例如使用SimpleCase中的top.v作为顶层，忽略掉pad.v与topWithPad.v）
+
+在完成数字版图后将版图导入到Virtuoso中，手动添加并连接PAD
 
 # 自动加PAD
 
