@@ -62,5 +62,32 @@ FILL PAD有很多不同的宽度，图中展示了10um，20um与50um三种宽度
 
 ### 2. 数字PAD和模拟PAD的供电结构不同，因此不能连在一起，数字PAD Ring与模拟PAD Ring之间必须空开一段距离或者用Cut Cell分割
 
+# 手动加PAD
+
+在写Verilog代码时不需要特殊处理（例如使用SimpleCase中的top.v作为顶层，忽略掉pad.v与topWithPad.v），在完成数字版图后将版图导入到Virtuoso中，手动添加并连接PAD
+
+# 自动加PAD
+
+如果PAD的数量比较多，手动添加PAD会非常繁琐，此时可以用综合与版图工具自动帮我们加PAD
+
+自动加PAD需要在原本的Verilog顶层的基础上再加一个新的顶层，并在新的顶层中将PAD例化出来，以PIR这个PAD为例，它的`C`接口应当接到数字核心的Input端口上，`PAD`接口从新顶层的Input口接出去，这样综合工具在综合时就会自动在数字核心外围加上一圈PAD。
+
+```verilog
+module topWithPad (
+    input           clk_p,        // 1KHz
+    input           rstn_p,
+    output [3:0]    led_p 
+);
+    wire clk,rstn;
+    top dut(.clk(clk),.rstn(rstn),.led(led));
+    PIR clk_pad(.C(clk),.PAD(clk_p));
+    .......
+endmodule
+```
+
+_代码中只需例化输入输出PAD即可、FILL PAD、CORNER与电源PAD在版图工具中添加_
+
+自动加PAD的DC综合流程与手动加PAD完全一致，只需确保顶层模块名、时钟与rst端口命名正确即可。
+
 
 
