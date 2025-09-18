@@ -34,9 +34,13 @@ PAD的左右两侧分别有两组供电。其中Pre Driver供电一般与核心�
 
 常见的数字PAD主要有三种：
 
-### 1.输入输出PAD：用于信号的输入和输出，一端连接核心电路，另一端用于封装打线
+### 1.输入输出PAD：
 
-### 2.供电PAD：供电PAD分为两种，分别用于Pre Driver与Post Driver的供电
+用于信号的输入和输出，一端连接核心电路，另一端用于封装打线
+
+### 2.供电PAD：
+
+供电PAD分为两种，分别用于Pre Driver与Post Driver的供电
 
 在SimpleCase中，PVDD1R PVSS1R是Pre Driver的VDD与VSS，PVDD2R与PVSS2R是Post Driver的VDD与VSS。
 
@@ -44,7 +48,9 @@ PAD的左右两侧分别有两组供电。其中Pre Driver供电一般与核心�
 
 <img width="800" alt="github配图-第 3 页" src="https://github.com/user-attachments/assets/80b1bbe3-dfe5-4947-bb72-c97cda554fed" />
 
-### 3.FIll PAD：PAD之间的填充块
+### 3.FIll PAD：
+
+FILL PAD是PAD之间的填充块
 
 由于PAD的供电位于PAD的两侧，因此必须将两个PAD**严格紧密**地靠在一起才能保证两个PAD的电源回路连通。但受限于实际电路的尺寸要求，有时候会出现两个PAD之间有一定空隙但又插不下第三个PAD的情况，此时需要在这两个PAD之间填充FILL PAD
 
