@@ -87,7 +87,7 @@ module topWithPad (
 endmodule
 ```
 
-_代码中只需例化输入输出PAD即可、FILL PAD、CORNER与电源PAD在版图工具中添加_
+_代码中只需例化输入输出PAD即可、FILL PAD、CORNER以及电源PAD在版图工具中另行添加_
 
 自动加PAD的DC综合流程与手动加PAD完全一致，只需确保顶层模块名、时钟与rst端口命名正确即可。
 
